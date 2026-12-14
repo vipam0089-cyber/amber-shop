@@ -97,7 +97,11 @@
 <main id="top">
 
   <section class="hero">
-    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-bg" aria-hidden="true">
+      <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" poster="img/hero-poster.webp" tabindex="-1" aria-hidden="true">
+        <source data-src="img/hero-loop.mp4" data-src-mobile="img/hero-loop-mobile.mp4" type="video/mp4">
+      </video>
+    </div>
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap hero-inner">
       <div class="hero-copy">
@@ -119,14 +123,6 @@
         </ul>
       </div>
 
-      <div class="hero-art" aria-hidden="true">
-        <div class="arch">
-          <div class="arch-glow"></div>
-          <svg class="arch-bottle" viewBox="0 0 120 200"><use href="#b2"/></svg>
-          <div class="arch-base"></div>
-        </div>
-        <div class="art-ring"></div>
-      </div>
     </div>
   </section>
 

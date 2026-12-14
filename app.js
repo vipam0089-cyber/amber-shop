@@ -194,8 +194,38 @@
       a.setAttribute("rel", "noopener");
     });
 
+    initHeroVideo();
     renderFullList();
     bindFilters();
+  }
+
+
+  function initHeroVideo() {
+    var v = document.getElementById("heroVideo");
+    if (!v) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;                       /* صورة الپوستر بس */
+    var src = v.querySelector("source");
+    if (!src) return;
+    var url = (window.matchMedia("(max-width:760px)").matches && src.dataset.srcMobile) || src.dataset.src;
+    if (!url) return;
+    var loaded = false;
+    function load() {
+      if (loaded) return;
+      loaded = true;
+      src.src = url;
+      v.load();
+      var pr = v.play();
+      if (pr && pr.catch) pr.catch(function () { /* المتصفح رفض التشغيل التلقائي: الپوستر بيفضل */ });
+    }
+    if (!("IntersectionObserver" in window)) { load(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { load(); }
+        else if (!v.paused) { v.pause(); }
+      });
+    }, { rootMargin: "240px" });
+    io.observe(v);
   }
 
   async function renderFullList() {
