@@ -44,6 +44,7 @@
 
   function money(n) { return Number(n).toLocaleString("en-US"); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
+  var bottleOf = {};
   function findProduct(id) { for (var i = 0; i < products.length; i++) if (products[i].id === id) return products[i]; return null; }
   function sizeOf(p, ml) { if (!p) return null; for (var i = 0; i < (p.sizes || []).length; i++) if (Number(p.sizes[i].ml) === Number(ml)) return p.sizes[i]; return null; }
   function priceOf(p, ml) { var s = sizeOf(p, ml); return s ? (s.sale || s.from) : 0; }
@@ -61,7 +62,7 @@
       total += sum;
       lines.push("- " + p.name + " — " + it.ml + " مل × " + it.qty + " = " + money(sum) + " ج.م");
       rows += '<div class="cart-row">' +
-        '<div class="cart-thumb"><img src="' + (p.image || "img/brand/b1.webp") + '" alt="' + esc(p.name) + '" width="74" height="84" loading="lazy"></div>' +
+        '<div class="cart-thumb"><img src="' + (bottleOf[p.id] || "img/brand/b1.webp") + '" alt="' + esc(p.name) + '" width="74" height="84" loading="lazy"></div>' +
         '<div><p class="cart-name">' + esc(p.name) + '</p>' +
         '<p class="cart-meta">' + it.ml + ' مل · ' + money(unit) + ' ج.م للواحد' + (s && s.sale ? ' <s style="color:#8b8378">' + money(s.from) + '</s>' : '') + '</p>' +
         '<div class="cart-qty"><button type="button" data-dec="' + esc(it.id) + '" data-ml="' + it.ml + '" aria-label="تقليل">−</button>' +
@@ -97,7 +98,11 @@
     return 0;
   }
 
-  window.DataLayer.getProducts().then(function (list) { products = list; render(); });
+  window.DataLayer.getProducts().then(function (list) {
+    products = list;
+    products.forEach(function (pr, i) { bottleOf[pr.id] = pr.image || ("img/brand/b" + ((i % 5) + 1) + ".webp"); });
+    render();
+  });
 })();
 </script>
 </body>
