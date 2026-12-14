@@ -20,10 +20,11 @@
 <meta name="twitter:description" content="فانيلا ناعمة ومسك أبيض، نظيف وراقي.">
 <meta name="twitter:image" content="https://vipam0089-cyber.github.io/amber-shop/img/brand/b5.webp">
 <link rel="icon" href="../img/logo-ra.webp" type="image/webp">
+<link rel="stylesheet" href="../fonts.css">
 <link rel="stylesheet" href="../styles.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"سي بيانك","description":"فانيلا ناعمة ومسك أبيض، نظيف وراقي.","image":["https://vipam0089-cyber.github.io/amber-shop/img/brand/b5.webp"],"sku":"si-blanc","brand":{"@type":"Brand","name":"عطور العنبر الملكي"},"category":"نسائي","offers":{"@type":"AggregateOffer","priceCurrency":"EGP","lowPrice":240,"highPrice":680,"offerCount":3,"availability":"https://schema.org/InStock","url":"https://vipam0089-cyber.github.io/amber-shop/p/si-blanc.html"}}</script>
 </head>
-<body>
+<body data-pid="si-blanc">
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="../index.html">
@@ -65,6 +66,15 @@
 
 <footer class="site-foot"><div class="wrap"><p>عطور العنبر الملكي — المهندسين، الجيزة — واتساب 01015633099</p></div></footer>
 <script src="../cart.js"></script>
+<script>
+(function(){
+  var s=document.createElement('script');
+  s.src='../data.js?v='+Math.floor(Date.now()/300000);
+  s.onload=s.onerror=function(){ document.dispatchEvent(new Event('data:ready')); };
+  document.head.appendChild(s);
+})();
+</script>
+<script src="../product-live.js"></script>
 <script>
 document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-add]');

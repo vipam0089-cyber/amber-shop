@@ -10,10 +10,13 @@
 
 (function () {
   var KEY_PRODUCTS = "ra_products_v2";
+  var KEY_VERSION  = "ra_products_ver";
   var KEY_SETTINGS = "ra_settings_v1";
   var KEY_SESSION  = "ra_session_v1";
 
   /* ---- بيانات البداية (بتتحط أول مرة بس) ---- */
+/* ADMIN:DATA:START */
+var DATA_VERSION = "2026-12-14T13:45:00";
   var SEED_PRODUCTS = [
     /* ---- العطور الشرقية / الخليجي ---- */
     { id: "oud-abyad", name: "عود أبيض", cat: "eastern", tag: "شرقي / خليجي", desc: "عود أبيض ناعم، دفء شرقي وثبات يدوم طول اليوم.", visible: true, sizes: [{ml:30,from:250,stock:true,sale:null},{ml:50,from:400,stock:true,sale:null},{ml:100,from:700,stock:true,sale:null}] },
@@ -47,6 +50,7 @@
     { id: "imagination", name: "إمجيشنس", cat: "niche", tag: "نيش", desc: "شاي وليمون وفانيلا، نضيف ومميز.", visible: true, sizes: [{ml:30,from:340,stock:true,sale:null},{ml:50,from:540,stock:true,sale:null},{ml:100,from:920,stock:true,sale:null}] },
     { id: "black-orchid", name: "بلاك أوركيد", cat: "niche", tag: "نيش", desc: "زهور داكنة وفواكه، غامق وجاذب.", visible: true, sizes: [{ml:30,from:300,stock:true,sale:null},{ml:50,from:500,stock:true,sale:null},{ml:100,from:850,stock:true,sale:null}] }
   ];
+/* ADMIN:DATA:END */
 
 
   /* ---- القائمة الكاملة للأسماء (زي ما هي في لستة المحل) ---- */
@@ -77,7 +81,14 @@
 
   function loadProducts() {
     var p = safeGet(KEY_PRODUCTS);
-    if (!p || !Array.isArray(p) || !p.length) { p = SEED_PRODUCTS.slice(); safeSet(KEY_PRODUCTS, p); }
+    var ver = safeGet(KEY_VERSION);
+    var fresh = (typeof DATA_VERSION !== "undefined") ? DATA_VERSION : "1";
+    /* أي تعديل من لوحة الإدارة بيغيّر DATA_VERSION، فالزائر بياخد الأسعار الجديدة فورًا */
+    if (!p || !Array.isArray(p) || !p.length || ver !== fresh) {
+      p = SEED_PRODUCTS.slice();
+      safeSet(KEY_PRODUCTS, p);
+      safeSet(KEY_VERSION, fresh);
+    }
     return p;
   }
   function saveProducts(list) { safeSet(KEY_PRODUCTS, list); }

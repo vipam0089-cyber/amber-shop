@@ -146,7 +146,7 @@
     <div class="wrap numbers-inner">
       <div class="num"><b id="statCount">10</b><span>عطر في الكتالوج</span></div>
       <div class="num"><b>100%</b><span>خلط وتعبئة يدوية</span></div>
-      <div class="num"><b>3</b><span>أحجام لكل عطر: ٣٠ · ٥٠ · ١٠٠ مل</span></div>
+      <div class="num"><b>3</b><span>أحجام لكل عطر: 30، 50، 100 مل</span></div>
     </div>
   </section>
 
@@ -300,7 +300,14 @@
   <span>اطلب</span>
 </a>
 
-<script src="data.js"></script>
+<script>
+(function(){
+  var s=document.createElement('script');
+  s.src='data.js?v='+Math.floor(Date.now()/300000);
+  s.onload=s.onerror=function(){ document.dispatchEvent(new Event('data:ready')); };
+  document.head.appendChild(s);
+})();
+</script>
 <script src="cart.js"></script>
 <script src="app.js"></script>
 

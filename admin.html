@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>إدارة المتجر — عطور العنبر الملكي</title>
+<link rel="icon" href="img/logo-ra.webp">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+
+<header class="adm-top">
+  <div class="wrap adm-top-in">
+    <a class="adm-brand" href="index.html">
+      <img src="img/logo-ra.webp" alt="" width="34" height="34">
+      <span>إدارة المتجر</span>
+    </a>
+    <div class="adm-top-actions">
+      <span class="adm-status" id="status">مقفول</span>
+      <button class="btn btn-ghost adm-small" id="logoutBtn" hidden>خروج</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap adm-main">
+
+  <!-- شاشة القفل -->
+  <section id="gate" class="adm-gate">
+    <h1>افتح الإدارة</h1>
+    <p class="adm-lead">الصفحة دي بتعدّل أسعار وصور العطور على الموقع نفسه. محتاجة مفتاح GitHub (توكن) للريبو، بيتحفظ في المتصفح ده لوحده — مش في الموقع ولا في الكود.</p>
+    <label class="adm-label" for="tokenInput">المفتاح (Token)</label>
+    <input id="tokenInput" class="adm-input" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_... أو ghp_...">
+    <button class="btn btn-gold adm-wide" id="unlockBtn">افتح</button>
+    <p class="adm-err" id="gateErr" hidden></p>
+    <p class="adm-hint">المفتاح لازم يكون Fine-grained، مخصوص لريبو <b id="repoName">amber-shop</b>، بصلاحية <b>Contents: Read and write</b> وبس.</p>
+  </section>
+
+  <!-- اللوحة -->
+  <section id="panel" hidden>
+    <div class="adm-bar">
+      <input id="search" class="adm-input adm-search" type="search" placeholder="دوّر باسم العطر">
+      <button class="btn btn-ghost adm-small" id="addBtn">+ عطر جديد</button>
+    </div>
+
+    <div id="list" class="adm-list"></div>
+
+    <div class="adm-savebar" id="savebar" hidden>
+      <span id="saveMsg">فيه تعديلات مش محفوظة</span>
+      <button class="btn btn-gold" id="saveBtn">حفظ على الموقع</button>
+    </div>
+  </section>
+
+  <!-- نموذج عطر جديد -->
+  <section id="newForm" class="adm-new" hidden>
+    <h2>عطر جديد</h2>
+    <label class="adm-label">الاسم</label>
+    <input id="nName" class="adm-input" placeholder="مثال: عود ملكي">
+    <label class="adm-label">التصنيف</label>
+    <select id="nCat" class="adm-input">
+      <option value="eastern">شرقي / خليجي</option>
+      <option value="him">رجالي</option>
+      <option value="her">نسائي</option>
+      <option value="unisex">للجنسين</option>
+    </select>
+    <label class="adm-label">وصف قصير</label>
+    <input id="nDesc" class="adm-input" placeholder="سطر واحد يظهر تحت الاسم">
+    <div class="adm-sizes">
+      <label class="adm-label">30 مل</label><input id="n30" class="adm-input" type="number" inputmode="numeric" placeholder="0">
+      <label class="adm-label">50 مل</label><input id="n50" class="adm-input" type="number" inputmode="numeric" placeholder="0">
+      <label class="adm-label">100 مل</label><input id="n100" class="adm-input" type="number" inputmode="numeric" placeholder="0">
+    </div>
+    <div class="adm-row2">
+      <button class="btn btn-gold" id="createBtn">أضف العطر</button>
+      <button class="btn btn-ghost" id="cancelNew">إلغاء</button>
+    </div>
+    <p class="adm-err" id="newErr" hidden></p>
+  </section>
+
+  <p class="adm-foot">كل حفظ بيتسجل في تاريخ الريبو، وأي تعديل يظهر على الموقع في أقل من دقيقتين.</p>
+</main>
+
+<div class="adm-toast" id="toast" hidden></div>
+
+<script src="admin.js"></script>
+</body>
+</html>

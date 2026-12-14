@@ -7,6 +7,7 @@
 <meta name="description" content="راجع طلبك من عطور العنبر الملكي وابعته على واتساب في رسالة واحدة.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/logo-ra.webp" type="image/webp">
+<link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -34,7 +35,14 @@
 
 <footer class="site-foot"><div class="wrap"><p>عطور العنبر الملكي — المهندسين، الجيزة — واتساب 01015633099</p></div></footer>
 
-<script src="data.js"></script>
+<script>
+(function(){
+  var s=document.createElement('script');
+  s.src='data.js?v='+Math.floor(Date.now()/300000);
+  s.onload=s.onerror=function(){ document.dispatchEvent(new Event('data:ready')); };
+  document.head.appendChild(s);
+})();
+</script>
 <script src="cart.js"></script>
 <script>
 (function () {
@@ -98,11 +106,15 @@
     return 0;
   }
 
-  window.DataLayer.getProducts().then(function (list) {
-    products = list;
-    products.forEach(function (pr, i) { bottleOf[pr.id] = pr.image || ("img/brand/b" + ((i % 5) + 1) + ".webp"); });
-    render();
-  });
+  function boot() {
+    if (!window.DataLayer) { document.addEventListener("data:ready", boot, { once: true }); return; }
+    window.DataLayer.getProducts().then(function (list) {
+      products = list;
+      products.forEach(function (pr, i) { bottleOf[pr.id] = pr.image || ("img/brand/b" + ((i % 5) + 1) + ".webp"); });
+      render();
+    });
+  }
+  boot();
 })();
 </script>
 </body>

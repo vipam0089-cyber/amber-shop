@@ -245,5 +245,10 @@
     if (ev.key === "Escape") closeModal();
   });
 
-  document.addEventListener("DOMContentLoaded", render);
+  function boot() {
+    if (!window.DataLayer) { document.addEventListener("data:ready", boot, { once: true }); return; }
+    render();
+  }
+  document.addEventListener("DOMContentLoaded", boot);
+  if (document.readyState !== "loading" && window.DataLayer) boot();
 })();
