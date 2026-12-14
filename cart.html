@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سلة الطلبات — عطور العنبر الملكي</title>
+<meta name="description" content="راجع طلبك من عطور العنبر الملكي وابعته على واتساب في رسالة واحدة.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo-ra.webp" type="image/webp">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-seal"><img src="img/logo-ra.webp" alt="شعار عطور العنبر الملكي" width="40" height="44"></span>
+      <span class="brand-text"><strong>العنبر الملكي</strong><small>عطور شرقية</small></span>
+    </a>
+    <nav class="nav"><a href="index.html#products">المنتجات</a><a href="index.html#about">عن البراند</a><a href="index.html#delivery">التوصيل والدفع</a></nav>
+    <div class="head-tools">
+      <a class="cart-link" href="cart.html" aria-label="سلة الطلبات">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-count" data-cart-count hidden></span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="cart-page"><div class="wrap">
+  <h1 class="cart-title">سلة الطلبات</h1>
+  <p class="cart-sub">راجع اللي اخترته، وبعدها ابعت الطلب كله في رسالة واتساب واحدة.</p>
+  <div id="cartBody"></div>
+</div></main>
+
+<footer class="site-foot"><div class="wrap"><p>عطور العنبر الملكي — المهندسين، الجيزة — واتساب 01015633099</p></div></footer>
+
+<script src="data.js"></script>
+<script src="cart.js"></script>
+<script>
+(function () {
+  var WA = "201015633099";
+  var body = document.getElementById("cartBody");
+  var products = [];
+
+  function money(n) { return Number(n).toLocaleString("en-US"); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
+  function findProduct(id) { for (var i = 0; i < products.length; i++) if (products[i].id === id) return products[i]; return null; }
+  function sizeOf(p, ml) { if (!p) return null; for (var i = 0; i < (p.sizes || []).length; i++) if (Number(p.sizes[i].ml) === Number(ml)) return p.sizes[i]; return null; }
+  function priceOf(p, ml) { var s = sizeOf(p, ml); return s ? (s.sale || s.from) : 0; }
+
+  function render() {
+    var items = window.Cart.read();
+    if (!items.length) {
+      body.innerHTML = '<p class="cart-empty">السلة فاضية. اختار عطر من <a href="index.html#products" style="color:#c9a75a">المنتجات</a> وارجع هنا.</p>';
+      return;
+    }
+    var rows = "", total = 0, lines = [];
+    items.forEach(function (it) {
+      var p = findProduct(it.id); if (!p) return;
+      var s = sizeOf(p, it.ml); var unit = priceOf(p, it.ml); var sum = unit * it.qty;
+      total += sum;
+      lines.push("- " + p.name + " — " + it.ml + " مل × " + it.qty + " = " + money(sum) + " ج.م");
+      rows += '<div class="cart-row">' +
+        '<div class="cart-thumb"><img src="' + (p.image || "img/brand/b1.webp") + '" alt="' + esc(p.name) + '" width="74" height="84" loading="lazy"></div>' +
+        '<div><p class="cart-name">' + esc(p.name) + '</p>' +
+        '<p class="cart-meta">' + it.ml + ' مل · ' + money(unit) + ' ج.م للواحد' + (s && s.sale ? ' <s style="color:#8b8378">' + money(s.from) + '</s>' : '') + '</p>' +
+        '<div class="cart-qty"><button type="button" data-dec="' + esc(it.id) + '" data-ml="' + it.ml + '" aria-label="تقليل">−</button>' +
+        '<span>' + it.qty + '</span>' +
+        '<button type="button" data-inc="' + esc(it.id) + '" data-ml="' + it.ml + '" aria-label="زيادة">+</button>' +
+        '<button type="button" class="cart-del" data-del="' + esc(it.id) + '" data-ml="' + it.ml + '" aria-label="حذف" style="margin-inline-start:8px;background:none;border:0;color:#c98b8b;font-size:12.5px;cursor:pointer;font-family:inherit">حذف</button>' +
+        '</div></div>' +
+        '<div class="cart-price">' + money(sum) + ' ج.م</div>' +
+        '</div>';
+    });
+
+    var msg = "السلام عليكم، عايز أطلب من عطور العنبر الملكي:\n" + lines.join("\n") + "\n\nالإجمالي: " + money(total) + " ج.م";
+    var href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+
+    body.innerHTML = '<div class="cart-list">' + rows + '</div>' +
+      '<div class="cart-total"><span>الإجمالي</span><b>' + money(total) + ' ج.م</b></div>' +
+      '<div class="msg-preview"><h3>الرسالة اللي هتتبعت على واتساب</h3><pre>' + esc(msg) + '</pre></div>' +
+      '<div class="cart-cta"><a class="btn btn-gold" target="_blank" rel="noopener" href="' + href + '">ابعت الطلب على واتساب</a>' +
+      '<button class="btn btn-ghost" type="button" id="clearCart">فضّي السلة</button></div>';
+
+    document.getElementById("clearCart").addEventListener("click", function () { window.Cart.clear(); render(); });
+  }
+
+  body.addEventListener("click", function (e) {
+    var inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]"), del = e.target.closest("[data-del]");
+    if (inc) { var it = findQty(inc); window.Cart.setQty(inc.dataset.inc, Number(inc.dataset.ml), it + 1); render(); }
+    if (dec) { var it2 = findQty(dec); window.Cart.setQty(dec.dataset.dec, Number(dec.dataset.ml), it2 - 1); render(); }
+    if (del) { window.Cart.remove(del.dataset.del, Number(del.dataset.ml)); render(); }
+  });
+  function findQty(el) {
+    var items = window.Cart.read();
+    for (var i = 0; i < items.length; i++) if (items[i].id === el.dataset[el.hasAttribute("data-inc") ? "inc" : "dec"] && Number(items[i].ml) === Number(el.dataset.ml)) return items[i].qty;
+    return 0;
+  }
+
+  window.DataLayer.getProducts().then(function (list) { products = list; render(); });
+})();
+</script>
+</body>
+</html>

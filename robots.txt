@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vipam0089-cyber.github.io/amber-shop/sitemap.xml
