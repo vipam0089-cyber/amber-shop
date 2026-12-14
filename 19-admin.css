@@ -1,0 +1,83 @@
+/* لوحة الإدارة — ستايل مبني على نفس هوية الموقع */
+body.admin{background:#0b0a08;color:#f4efe4;min-height:100vh}
+
+.adm-top{position:sticky;top:0;z-index:20;background:rgba(10,9,8,.92);border-bottom:1px solid rgba(201,167,90,.22);backdrop-filter:blur(10px)}
+.adm-top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.adm-brand{display:flex;align-items:center;gap:10px;color:#f4efe4;text-decoration:none;font-weight:700;font-size:15px}
+.adm-brand img{border-radius:50%;border:1px solid rgba(201,167,90,.4)}
+.adm-top-actions{display:flex;align-items:center;gap:10px}
+.adm-status{font-size:12px;color:#9c948a;border:1px solid rgba(255,255,255,.12);padding:5px 10px;border-radius:999px}
+.adm-status.is-on{color:#c9a75a;border-color:rgba(201,167,90,.45)}
+
+.adm-main{padding-block:22px 90px;max-width:820px}
+.adm-gate{max-width:460px;margin:26px auto;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02));border:1px solid rgba(201,167,90,.22);border-radius:18px;padding:22px}
+.adm-gate h1{font-size:24px;margin:0 0 10px}
+.adm-lead{color:#a89f93;font-size:14px;line-height:1.9;margin:0 0 18px}
+.adm-label{display:block;font-size:12.5px;color:#b8ae9f;margin:14px 0 6px}
+.adm-input{width:100%;background:#141210;border:1px solid rgba(255,255,255,.14);color:#f4efe4;border-radius:12px;padding:12px 14px;font-size:15px;font-family:inherit}
+.adm-input:focus{outline:none;border-color:rgba(201,167,90,.6)}
+.adm-wide{width:100%;margin-top:14px}
+.adm-err{color:#ff9b8a;font-size:13px;margin:10px 0 0}
+.adm-hint{color:#8c8478;font-size:12px;line-height:1.8;margin:14px 0 0}
+
+.adm-bar{display:flex;gap:10px;margin-bottom:16px}
+.adm-search{flex:1}
+.adm-small{padding:10px 14px;font-size:13px}
+
+.adm-list{display:grid;gap:12px}
+.adm-card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px}
+.adm-card.is-hidden{opacity:.55;border-style:dashed}
+.adm-card-top{display:flex;align-items:center;gap:12px}
+.adm-thumb{width:52px;height:52px;border-radius:12px;object-fit:cover;background:#141210;border:1px solid rgba(255,255,255,.08)}
+.adm-card-id{flex:1;min-width:0}
+.adm-card-id h3{margin:0;font-size:15.5px}
+.adm-card-id span{font-size:11.5px;color:#8c8478}
+.adm-check{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#b8ae9f;white-space:nowrap}
+.adm-check input{width:18px;height:18px;accent-color:#c9a75a}
+
+.adm-sizes{display:grid;gap:8px;margin-top:12px}
+.adm-size{display:grid;grid-template-columns:56px 1fr 1fr auto;gap:8px;align-items:end;background:rgba(0,0,0,.25);border-radius:12px;padding:8px}
+.adm-ml{font-size:12px;color:#c9a75a;padding-bottom:10px}
+.adm-mini{font-size:11px;color:#8c8478;display:block}
+.adm-mini .adm-input{padding:8px 10px;font-size:14px;margin-top:4px}
+.adm-size .adm-check{padding-bottom:10px}
+
+.adm-card-actions{display:flex;align-items:center;gap:10px;margin-top:12px}
+.adm-file{position:relative;overflow:hidden}
+.adm-del{margin-inline-start:auto;background:none;border:0;color:#e08c7c;font-size:12.5px;padding:8px;cursor:pointer}
+
+.adm-savebar{position:fixed;inset-inline:0;bottom:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:rgba(12,11,9,.96);border-top:1px solid rgba(201,167,90,.3)}
+.adm-savebar span{font-size:13px;color:#c9a75a}
+
+.adm-new{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02));border:1px solid rgba(201,167,90,.22);border-radius:16px;padding:18px;margin-bottom:16px}
+.adm-new h2{margin:0 0 6px;font-size:18px}
+.adm-row2{display:flex;gap:10px;margin-top:16px}
+
+.adm-empty{color:#8c8478;text-align:center;padding:24px}
+.adm-foot{color:#6f685e;font-size:12px;text-align:center;margin-top:22px}
+
+.adm-toast{position:fixed;inset-inline:16px;bottom:76px;z-index:40;background:#1a1714;border:1px solid rgba(201,167,90,.4);color:#f4efe4;padding:12px 16px;border-radius:12px;font-size:13.5px;text-align:center}
+.adm-toast.is-bad{border-color:#7a2f28;color:#ffb3a6}
+
+@media(max-width:520px){
+  .adm-size{grid-template-columns:1fr 1fr;gap:6px}
+  .adm-ml{grid-column:1 / -1;padding-bottom:0}
+  .adm-size .adm-check{grid-column:1 / -1;padding-bottom:0}
+}
+
+/* عشان شريط الحفظ ما يغطّيش آخر كارت */
+.adm-card{scroll-margin-bottom:110px}
+.adm-savebar{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+
+/* هيدر أضيق على الموبايل */
+@media(max-width:520px){
+  .adm-brand{font-size:13.5px;gap:8px}
+  .adm-brand img{width:28px;height:28px}
+  .adm-status{font-size:10.5px;padding:4px 8px;max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .adm-top-in{padding-block:10px}
+  .adm-small{padding:9px 12px;font-size:12.5px}
+}
+
+.adm-price,.adm-sale{-moz-appearance:textfield;appearance:textfield}
+.adm-price::-webkit-outer-spin-button,.adm-price::-webkit-inner-spin-button,
+.adm-sale::-webkit-outer-spin-button,.adm-sale::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
